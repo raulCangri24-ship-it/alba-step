@@ -1,0 +1,30 @@
+# Datos y pesos: no se suben (tamaño y derechos). Se regeneran con los scripts.
+data/
+ml/artefactos/*
+!ml/artefactos/metricas.json
+!ml/artefactos/pesos.json
+!ml/artefactos/pesos_similares.json
+!ml/artefactos/metricas_similares.json
+!ml/artefactos/metricas_opiniones.json
+!ml/artefactos/.gitkeep
+*.npy
+*.pkl
+*.parquet
+
+# Entornos y dependencias
+.venv/
+__pycache__/
+node_modules/
+.next/
+*.log
+
+# Secretos
+.env
+.env.*
+!.env.ejemplo
+*.local.md
+
+.DS_Store
+
+# Skills locales de diseño (no se publican)
+.agents/

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 480 340" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="zap-titulo zap-desc">
+                <title id="zap-titulo">Zapatilla Horizonte de muestra</title>
+                <desc id="zap-desc">Ilustración original de una zapatilla clara de perfil, con paneles negros y suela color hueso.</desc>
+                <path d="M60 267c48-14 292-19 365 0-59 24-309 21-365 0Z" fill="#68615B" opacity=".12"/>
+                <g transform="rotate(-8 242 198)">
+                  <path d="M63 198c-5-24 2-55 13-75l41 17 53-16 28-29c17 19 35 46 48 60l41 24 81 17c29 6 46 18 49 34l-18 15H85L59 226Z" fill="#F7F4EF" stroke="#68615B" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="m75 124 42 17 12 30-34 15-34 18c-1-29 3-58 14-80Z" fill="#252321"/>
+                  <path d="m118 140 53-15 26-29 15 20-24 30-35 23-24 2Z" fill="#FFFFFF" stroke="#68615B" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="m188 146 25-29 34 39 40 24-24 25-55-28Z" fill="#252321"/>
+                  <path d="m149 171 39-25 21 31 54 29 24-26 79 16c20 4 34 11 42 23-44 3-84-1-117-1-49 0-65-10-92-23l-48 11-59 2 3-22Z" fill="#FFFFFF" stroke="#68615B" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="m269 204 19-24 35 8c-15 9-24 18-27 30l-21-1Z" fill="#F7F4EF" stroke="#68615B" stroke-width="2"/>
+                  <path d="m126 151 17 11m-6-20 20 12m-7-21 20 11m-5-22 20 12m-5-23 17 11" stroke="#F7F4EF" stroke-width="5" stroke-linecap="round"/>
+                  <path d="M59 216c32 7 67 6 92 0l45-9c36 17 61 23 98 23h104l20-7 4 18c-22 16-64 17-94 17H96c-26 0-39-12-37-25Z" fill="#F7F4EF" stroke="#68615B" stroke-width="2" stroke-linejoin="round"/>
+                  <path d="M63 244c25 8 44 8 65 8h205c37 0 67-3 86-12l-2 13c-19 11-47 13-84 13H99c-19 0-31-5-36-12Z" fill="#252321"/>
+                  <path d="m108 256 0 7m24-7v7m24-7v7m24-7v7m24-7v7m24-7v7m24-7v7m24-7v7m24-7v7m24-7v7m24-8v7m24-9v7m24-11v7" stroke="#68615B" stroke-width="2"/>
+                </g>
+              </svg>

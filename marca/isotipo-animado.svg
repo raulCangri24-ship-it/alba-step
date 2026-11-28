@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="alba-amanecer-titulo alba-amanecer-descripcion">
+  <title id="alba-amanecer-titulo">Isotipo animado de Alba Step</title>
+  <desc id="alba-amanecer-descripcion">El horizonte se dibuja de izquierda a derecha y el sol asciende desde detrás de él. Una sola ejecución de un segundo; estático si se prefiere movimiento reducido.</desc>
+  <style><![CDATA[
+    /* Copia autónoma de marca.css: funciona también como imagen y con file://. */
+    :root {
+      --alba-dur-rapida: 140ms;
+      --alba-dur-media: 240ms;
+      --alba-dur-lenta: 1000ms;
+      --alba-curva-salida: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .alba-sol {
+      animation: alba-amanecer calc(var(--alba-dur-lenta) - var(--alba-dur-rapida)) var(--alba-curva-salida) var(--alba-dur-rapida) 1 backwards;
+    }
+    .alba-trazo {
+      animation: alba-horizonte var(--alba-dur-media) var(--alba-curva-salida) 0ms 1 backwards;
+    }
+    @keyframes alba-amanecer {
+      from { transform: translateY(32px); }
+      to { transform: none; }
+    }
+    @keyframes alba-horizonte {
+      from { transform: translateX(-48px); }
+      to { transform: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .alba-sol, .alba-trazo { animation: none; transform: none; }
+    }
+  ]]></style>
+  <defs>
+    <clipPath id="alba-sobre-horizonte" clipPathUnits="userSpaceOnUse">
+      <path d="M0 0H64V44H0Z"/>
+    </clipPath>
+    <clipPath id="alba-dibujo-base" clipPathUnits="userSpaceOnUse">
+      <path class="alba-trazo" d="M8 44h48v8H8Z"/>
+    </clipPath>
+  </defs>
+  <g fill="#BC4B20">
+    <g clip-path="url(#alba-sobre-horizonte)">
+      <path class="alba-sol" d="M8 36a24 24 0 0 1 48 0h-8a16 16 0 0 0-32 0Z"/>
+    </g>
+    <path clip-path="url(#alba-dibujo-base)" d="M8 44h48l-8 8H8Z"/>
+  </g>
+</svg>

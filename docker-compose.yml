@@ -1,0 +1,36 @@
+# Alba Step: base de datos + API + tienda. Uso: docker compose up --build
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: alba
+      POSTGRES_USER: alba
+      POSTGRES_PASSWORD: alba   # solo local, no es un secreto
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U alba"]
+      interval: 3s
+      retries: 20
+
+  api:
+    build: { context: ., dockerfile: api/Dockerfile }
+    environment:
+      DATABASE_URL: postgresql://alba:alba@db:5432/alba
+      DATOS: /datos/procesado
+      IMAGENES: /datos/imagenes
+      IMAGENES_WEB: /datos/imagenes_web
+      URL_PUBLICA: http://localhost:8000
+    volumes:
+      - ./data:/datos:ro
+      - ./ml/artefactos:/app/ml/artefactos:ro
+    ports: ["8000:8000"]
+    depends_on:
+      db: { condition: service_healthy }
+
+  web:
+    build: { context: ./web }
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:8000
+      API_URL_INTERNO: http://api:8000
+    ports: ["3000:3000"]
+    depends_on: [api]

@@ -1,0 +1,62 @@
+{
+  "consultas_test": 652,
+  "consultas_val": 652,
+  "k": 5,
+  "modelos": [
+    {
+      "modelo": "Línea base aleatoria",
+      "precision@5": 0.008282208588957058,
+      "recall@5": 0.0018037153759208023,
+      "ndcg@5": 0.007609854255944072
+    },
+    {
+      "modelo": "Línea base de popularidad",
+      "precision@5": 0.0,
+      "recall@5": 0.0,
+      "ndcg@5": 0.0
+    },
+    {
+      "modelo": "Visual (ResNet50)",
+      "precision@5": 0.3180981595092022,
+      "recall@5": 0.20318056966133718,
+      "ndcg@5": 0.3985912155927442
+    },
+    {
+      "modelo": "Atributos (TF-IDF y one-hot)",
+      "precision@5": 0.5555214723926378,
+      "recall@5": 0.3779233748477358,
+      "ndcg@5": 0.6471393289369124
+    },
+    {
+      "modelo": "Opiniones (TF-IDF y regresión logística)",
+      "precision@5": 0.016257668711656435,
+      "recall@5": 0.004601226993865031,
+      "ndcg@5": 0.02292378233389659
+    },
+    {
+      "modelo": "Híbrido sin módulo visual",
+      "precision@5": 0.5555214723926378,
+      "recall@5": 0.3779233748477358,
+      "ndcg@5": 0.6471393289369124
+    },
+    {
+      "modelo": "Híbrido completo",
+      "precision@5": 0.5837423312883433,
+      "recall@5": 0.40886281446138717,
+      "ndcg@5": 0.6985503235687669
+    }
+  ],
+  "pesos_completo": {
+    "w_vis": 0.5,
+    "w_atr": 0.5,
+    "w_colab": 0,
+    "w_sent": 0.0
+  },
+  "pesos_sin_visual": {
+    "w_vis": 0.0,
+    "w_atr": 1.0,
+    "w_colab": 0,
+    "w_sent": 0.0
+  },
+  "delta_ndcg5": 0.0514109946318545
+}

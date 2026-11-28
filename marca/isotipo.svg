@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="alba-isotipo-titulo alba-isotipo-descripcion">
+  <title id="alba-isotipo-titulo">Isotipo de Alba Step</title>
+  <desc id="alba-isotipo-descripcion">Sol naciente abierto sobre un horizonte con remate diagonal que sugiere la suela de un paso.</desc>
+  <g fill="#BC4B20">
+    <path d="M8 36a24 24 0 0 1 48 0h-8a16 16 0 0 0-32 0Z"/>
+    <path d="M8 44h48l-8 8H8Z"/>
+  </g>
+</svg>

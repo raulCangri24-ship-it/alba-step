@@ -1,0 +1,113 @@
+{
+  "accuracy": 0.9072305593451568,
+  "f1": 0.9209302325581395,
+  "confusion_matrix": [
+    [
+      807,
+      100
+    ],
+    [
+      104,
+      1188
+    ]
+  ],
+  "confusion_matrix_labels": [
+    0,
+    1
+  ],
+  "n_train": 8795,
+  "n_test": 2199,
+  "C": 4.0,
+  "f1_cv_por_C": {
+    "0.5": 0.9111841221318786,
+    "1": 0.9148775601315202,
+    "2": 0.9169750609329732,
+    "4": 0.9196644089834344
+  },
+  "palabras_positivas": [
+    {
+      "termino": "great",
+      "coeficiente": 10.427332652544424
+    },
+    {
+      "termino": "love",
+      "coeficiente": 8.16856757583627
+    },
+    {
+      "termino": "comfortable",
+      "coeficiente": 6.75112015219506
+    },
+    {
+      "termino": "perfect",
+      "coeficiente": 6.097034527209723
+    },
+    {
+      "termino": "nice",
+      "coeficiente": 5.35273001554217
+    },
+    {
+      "termino": "not bad",
+      "coeficiente": 4.912031653909979
+    },
+    {
+      "termino": "loves",
+      "coeficiente": 4.863236161244748
+    },
+    {
+      "termino": "best",
+      "coeficiente": 4.7608617367220925
+    },
+    {
+      "termino": "light",
+      "coeficiente": 3.6992314322741873
+    },
+    {
+      "termino": "good",
+      "coeficiente": 3.6980200352600763
+    }
+  ],
+  "palabras_negativas": [
+    {
+      "termino": "not",
+      "coeficiente": -12.136161559321184
+    },
+    {
+      "termino": "disappointed",
+      "coeficiente": -7.613732087482385
+    },
+    {
+      "termino": "uncomfortable",
+      "coeficiente": -6.198398295111514
+    },
+    {
+      "termino": "too",
+      "coeficiente": -5.678855312850884
+    },
+    {
+      "termino": "returned",
+      "coeficiente": -4.988353464104943
+    },
+    {
+      "termino": "poor",
+      "coeficiente": -4.96253468873398
+    },
+    {
+      "termino": "apart",
+      "coeficiente": -4.853709236113152
+    },
+    {
+      "termino": "months",
+      "coeficiente": -4.748738049464752
+    },
+    {
+      "termino": "not comfortable",
+      "coeficiente": -4.507782997684139
+    },
+    {
+      "termino": "return",
+      "coeficiente": -4.427704093810981
+    }
+  ],
+  "n_resenas_promediadas": 13488,
+  "tiempo_segundos": 4.0
+}
