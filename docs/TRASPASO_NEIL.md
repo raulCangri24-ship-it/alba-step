@@ -33,7 +33,7 @@ Lee en este orden:
 ### Etapa N1: reproducir en tu máquina (domingo 29, ~1 h)
 
 ```bash
-git clone <enlace del repo que te pase Raúl>
+git clone https://github.com/raulCangri24-ship-it/alba-step.git
 cd alba-step
 uv venv --python 3.11 .venv          # instala uv: https://docs.astral.sh/uv/
 uv pip install -p .venv pandas "pyarrow<17" requests pillow scikit-learn "numpy<2" torch torchvision implicit scikit-surprise threadpoolctl matplotlib
