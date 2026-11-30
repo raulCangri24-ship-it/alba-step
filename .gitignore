@@ -28,3 +28,6 @@ node_modules/
 
 # Skills locales de diseño (no se publican)
 .agents/
+
+# La figura de vecinos lleva fotos de StockX: no se publica
+ml/resultados/figuras/05_vecinos_visuales.png

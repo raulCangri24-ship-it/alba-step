@@ -45,7 +45,7 @@ Datos (no están en el repo). Colócalos en `data/raw/`:
 
 ```bash
 .venv/bin/python ml/etl/descargar_amazon.py     # Amazon Shoe Reviews (21 MB)
-.venv/bin/python ml/etl/descargar_imagenes.py   # ~10-15 min
+.venv/bin/python ml/etl/descargar_imagenes.py   # ~10-15 min; baja EXACTAMENTE las 1 545 de ml/etl/catalogo.csv
 .venv/bin/python ml/etl/imagenes_web.py         # fotos a 640 px para la tienda (~10 min, opcional)
 .venv/bin/python ml/etl/preparar_datos.py
 bash ml/entrenar_todo.sh                        # ~5 min (en Windows: corre cada línea del .sh a mano)

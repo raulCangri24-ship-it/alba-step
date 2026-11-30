@@ -24,6 +24,10 @@ RAW_CSV = DATA_DIR / "raw" / "df_384_looc.csv"
 IMG_DIR = DATA_DIR / "imagenes"
 OUT_CSV = DATA_DIR / "imagenes_ok.csv"
 OUT_LOG = DATA_DIR / "imagenes_log.json"
+# Lista oficial del catálogo (solo ids de StockX, sin fotos). Si existe, se bajan
+# EXACTAMENTE esas zapatillas: así todo el equipo obtiene el mismo catálogo y las
+# mismas cifras. Sin este archivo se usan las cuotas por marca de abajo.
+CATALOGO = Path(__file__).resolve().parent / "catalogo.csv"
 
 # Cuotas por marca (imágenes válidas requeridas)
 CUOTAS = {
@@ -272,6 +276,13 @@ def main():
     df = df.drop_duplicates(subset='title', keep='first')
     print(f"Después de eliminar títulos duplicados: {len(df):,}\n")
     
+    if CATALOGO.exists():
+        lista = set(pd.read_csv(CATALOGO)["pid"])
+        df = df[df["pid"].isin(lista)].copy()
+        CUOTAS.clear()
+        CUOTAS.update(df["brand"].value_counts().to_dict())
+        print(f"Usando el catálogo oficial ({CATALOGO.name}): {len(df):,} zapatillas\n")
+
     # Convertir market.deadstockSold a numérico para ordenar
     if 'market.deadstockSold' in df.columns:
         df['deadstock_num'] = pd.to_numeric(df['market.deadstockSold'], errors='coerce').fillna(0)

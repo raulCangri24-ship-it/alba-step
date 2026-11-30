@@ -8,3 +8,4 @@ cd "$(dirname "$0")/.."
 .venv/bin/python -B ml/colaborativo.py
 .venv/bin/python -B ml/evaluar.py
 .venv/bin/python ml/evaluar_similares.py
+.venv/bin/python ml/graficos.py
