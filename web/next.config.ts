@@ -7,6 +7,8 @@ import type { NextConfig } from "next";
  * data/imagenes), por eso se usa <img> y no next/image.
  */
 const nextConfig: NextConfig = {
+  // Empaqueta solo lo necesario para correr: la imagen Docker pasa de ~1,5 GB a ~250 MB.
+  output: "standalone",
   async headers() {
     return [
       {
