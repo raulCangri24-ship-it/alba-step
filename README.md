@@ -12,7 +12,7 @@ Proyecto académico del curso **Sistemas Inteligentes y Machine Learning** (UPN)
 ## Equipo y tareas pendientes
 
 - **Neil (Machine Learning):** empieza por [`docs/TRASPASO_NEIL.md`](docs/TRASPASO_NEIL.md). Sus tareas también están en la pestaña **Issues** del repositorio (una por etapa, N1 a N4).
-- **Defensa:** [`docs/NOTAS_DEFENSA.md`](docs/NOTAS_DEFENSA.md). **Quién hizo qué:** [`docs/REGISTRO.md`](docs/REGISTRO.md).
+- **Defensa:** [`docs/NOTAS_DEFENSA.md`](docs/NOTAS_DEFENSA.md). **Demo:** [`docs/GUION_DEMO.md`](docs/GUION_DEMO.md). **Quién hizo qué:** [`docs/REGISTRO.md`](docs/REGISTRO.md).
 
 ## Requisitos
 
