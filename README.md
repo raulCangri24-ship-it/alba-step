@@ -9,6 +9,10 @@ Proyecto académico del curso **Sistemas Inteligentes y Machine Learning** (UPN)
 - **Machine learning:** Python, en `ml/`
 - **Documentación:** `docs/`. Empieza por `docs/NOTAS_DEFENSA.md`
 
+## Quiero ver la tienda funcionando
+
+Sin programar ni entrenar nada (Windows o Mac, ~15 min): sigue [`docs/ABRIR_LA_TIENDA.md`](docs/ABRIR_LA_TIENDA.md). Necesitas Docker Desktop y el paquete `AlbaStep_datos_listos.zip` que te pasa Raúl (no está en GitHub por los derechos de las fotos).
+
 ## Equipo y tareas pendientes
 
 - **Neil (Machine Learning):** empieza por [`docs/TRASPASO_NEIL.md`](docs/TRASPASO_NEIL.md). Sus tareas también están en la pestaña **Issues** del repositorio (una por etapa, N1 a N4).
