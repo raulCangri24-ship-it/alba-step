@@ -15,8 +15,7 @@ else:
 
 K = 5
 N_NEGATIVOS = 99
-# Se repite con 5 muestras de negativos y se promedia: con 83 usuarios una sola
-# muestra es ruidosa.
+# 5 muestras de negativos, promediadas (con 83 usuarios una sola es ruidosa).
 SEMILLAS = [42, 43, 44, 45, 46]
 NOMBRES = ["Línea base aleatoria", "Línea base de popularidad", "Visual (ResNet50)",
            "Atributos (TF-IDF y one-hot)", "Colaborativo (SVD)", "Colaborativo (ALS)",
@@ -57,7 +56,7 @@ def preparar_casos(a, resenas, negativos, split, semilla):
         objetivo = objetivos[usuario]
         relevantes = np.unique(objetivo["producto_id"].to_numpy(dtype=int))
         candidatos = np.concatenate([relevantes, negativos[usuario]])
-        # El desempate no debe revelar qué candidatos son relevantes.
+        # Se mezclan para que el orden no delate cuál es la correcta.
         candidatos = rng_orden.permutation(candidatos)
         etiquetas = np.isin(candidatos, relevantes)
         comp = hibrido.componentes(a, historiales[usuario], usuario)
@@ -146,7 +145,7 @@ def buscar_pesos(casos, sin_visual=False):
 def puntajes_popularidad(productos, train):
     conteos = train.groupby("producto_id").size().reindex(productos["id"], fill_value=0).to_numpy()
     ventas = productos["ventas_stockx"].fillna(0).rank(method="dense").to_numpy()
-    # La fracción solo desempata: nunca supera una reseña de diferencia.
+    # La fracción solo desempata entre productos con las mismas reseñas.
     return conteos + ventas / (len(productos) + 1)
 
 
@@ -195,17 +194,15 @@ def main():
     ARTEFACTOS.mkdir(parents=True, exist_ok=True)
     esperar_archivos([ARTEFACTOS / n for n in
                       ("vectores.npy", "atributos.npz", "sentimiento.csv", "colab.npz", "als.npz")], minutos=60)
-    # El ETL puede haber regenerado los ids mientras esperábamos los otros módulos.
     productos, resenas = cargar_datos()
     ruta_pesos = ARTEFACTOS / "pesos.json"
     if not ruta_pesos.exists():
-        # Artefactos exige este archivo al cargar; se reemplaza tras la búsqueda en val.
+        # Pesos provisionales; se reemplazan tras la búsqueda en validación.
         ruta_pesos.write_text(json.dumps({f"w_{c}": 0.25 for c in hibrido.COMPONENTES}), encoding="utf-8")
     a = hibrido.Artefactos()
     if len(a.vis) != len(productos) or len(a.atr) != len(productos):
         raise ValueError("Los artefactos visuales y de atributos no corresponden al catálogo actual.")
-    # Entrenamiento = train de los usuarios evaluados + TODAS las reseñas de usuarios
-    # con 1-2 reseñas (no se evalúan, pero enseñan qué zapatillas gustan).
+    # Se entrena con train y con las reseñas de usuarios de 1-2 reseñas (no se evalúan).
     train = resenas[resenas["split"].isin(["train", ""])]
     if (set(a.fila_usuario) != set(train["usuario_id"])
             or set(np.flatnonzero(a.col_producto >= 0) + 1) != set(train["producto_id"])
@@ -217,7 +214,7 @@ def main():
         pesos_completo, ndcg_completo = buscar_pesos(val)
         pesos_sin_visual, ndcg_sin_visual = buscar_pesos(val, sin_visual=True)
         ruta_pesos.write_text(json.dumps(pesos_completo, indent=2) + "\n", encoding="utf-8")
-        # Test se abre después de fijar los pesos; puntaje siempre los recibe explícitos.
+        # Test se usa solo después de fijar los pesos.
         test = casos_todas_semillas(a, productos, resenas, "test")
         popularidad = puntajes_popularidad(productos, train)
         configuraciones = [{"modelo": "azar"}, {"modelo": "popularidad", "popularidad": popularidad},

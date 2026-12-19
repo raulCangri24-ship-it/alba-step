@@ -34,7 +34,7 @@ def cargar_productos():
 def extraer_vectores(productos):
     dispositivo = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
     print(f"Dispositivo: {dispositivo}", flush=True)
-    # La caché temporal evita añadir los pesos descargados al repositorio.
+    # Los pesos descargados se guardan en una carpeta temporal, fuera del repo.
     torch.hub.set_dir(str(Path(tempfile.gettempdir()) / "alba-step-torch"))
     modelo = resnet50(weights=ResNet50_Weights.IMAGENET1K_V2)
     modelo.fc = nn.Identity()
@@ -62,7 +62,7 @@ def extraer_vectores(productos):
 
 
 def mostrar_vecinos(productos, vectores):
-    # Se toman tres posiciones repartidas por el catálogo, sin incluirse a sí mismas.
+    # Muestra 3 zapatillas y sus vecinas más parecidas, como comprobación.
     for i in np.unique(np.linspace(0, len(productos) - 1, min(3, len(productos)), dtype=int)):
         similitudes = vectores @ vectores[i]
         similitudes[i] = -1

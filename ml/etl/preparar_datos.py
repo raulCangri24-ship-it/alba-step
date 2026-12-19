@@ -122,7 +122,7 @@ def fecha_stockx(valor):
     if pd.isna(valor):
         return pd.NaT
     texto = str(valor).strip()
-    # Algunas fechas incluyen relanzamientos; se conserva la primera fecha.
+    # Si hay varias fechas (relanzamientos), se queda la primera.
     if re.match(r"^\d{4}-", texto):
         texto = texto.split("/", 1)[0]
         # Corrige días con un cero extra, por ejemplo 2020-06-013.

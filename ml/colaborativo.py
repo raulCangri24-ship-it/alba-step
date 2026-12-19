@@ -2,7 +2,7 @@
 
 import os
 
-# Evita que BLAS abra muchos hilos para matrices pequeñas.
+# Un solo hilo: las matrices son pequeñas.
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
 os.environ.setdefault("MKL_NUM_THREADS", "1")
 
@@ -24,7 +24,7 @@ SEMILLA = 42
 
 
 def esperar_archivos(rutas, minutos=45):
-    """El ETL y los otros módulos pueden estar ejecutándose en paralelo."""
+    """Espera hasta que existan los archivos."""
     limite = time.monotonic() + minutos * 60
     while True:
         faltan = [str(ruta) for ruta in rutas if not ruta.is_file()]
@@ -92,7 +92,6 @@ def exportar_svd(modelo):
                         bi=modelo.bi, pu=modelo.pu, qi=modelo.qi,
                         usuarios=usuarios, productos=productos)
 
-    # Se comprueba el archivo exportado, sin ocultar errores con el recorte a 1..5.
     pares = list(trainset.all_ratings())
     rng = np.random.default_rng(SEMILLA)
     errores = []
@@ -113,7 +112,6 @@ def exportar_svd(modelo):
 def entrenar_als(train, usuarios, productos):
     filas = {u: i for i, u in enumerate(usuarios)}
     columnas = {int(p): i for i, p in enumerate(productos)}
-    # Cada reseña aporta confianza; CSR suma los pares repetidos.
     confianza = (1 + 10 * train["calificacion"].to_numpy() / 5).astype(np.float32)
     matriz = csr_matrix((confianza, (train["usuario_id"].map(filas).to_numpy(),
                                       train["producto_id"].map(columnas).to_numpy())),
@@ -150,8 +148,7 @@ def main():
     _, resenas = cargar_datos()
     ARTEFACTOS.mkdir(parents=True, exist_ok=True)
     RESULTADOS.mkdir(parents=True, exist_ok=True)
-    # Entrenamiento = train de los usuarios evaluados + TODAS las reseñas de usuarios
-    # con 1-2 reseñas (no se evalúan, pero enseñan qué zapatillas gustan).
+    # Se entrena con train y con las reseñas de usuarios de 1-2 reseñas (no se evalúan).
     train = resenas[resenas["split"].isin(["train", ""])]
     val = resenas[resenas["split"].eq("val")]
     columnas = ["usuario_id", "producto_id", "calificacion"]

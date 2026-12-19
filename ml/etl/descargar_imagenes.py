@@ -69,7 +69,6 @@ def recon_urlkey(urlkey):
 def recon_title_no_year(title):
     """Reconstruye título quitando año al final (ej: 'Shoe 2023' -> 'Shoe')"""
     t = recon(title)
-    # Quitar año de 4 dígitos al final precedido por guion
     t = re.sub(r'-\d{4}$', '', t)
     return t
 
@@ -93,7 +92,6 @@ def get_url_variants(row):
         f"https://images.stockx.com/images/{title_std}-Product.png",
     ]
     
-    # Variante desde urlKey capitalizado (si existe)
     if pd.notna(row.get('urlKey')):
         urlkey_cap = recon_urlkey(row['urlKey'])
         variants.extend([
@@ -101,7 +99,6 @@ def get_url_variants(row):
             f"https://images.stockx.com/images/{urlkey_cap}.jpg",
         ])
     
-    # Variante sin año al final
     title_no_year = recon_title_no_year(row['title'])
     if title_no_year != title_std:
         variants.extend([
@@ -109,7 +106,6 @@ def get_url_variants(row):
             f"https://images.stockx.com/images/{title_no_year}.jpg",
         ])
     
-    # Variante sin última palabra (posible colorway)
     title_no_cw = recon_title_no_colorway(row['title'])
     if title_no_cw != title_std and title_no_cw != title_no_year:
         variants.extend([
@@ -140,15 +136,12 @@ def descargar_imagen(url):
 def validar_y_guardar(content, pid):
     """Valida imagen, procesa y guarda en disco. Retorna dict con info o None si falla"""
     try:
-        # Abrir y validar
         img = Image.open(io.BytesIO(content))
         w, h = img.size
         
-        # Validar tamaño mínimo
         if min(w, h) < MIN_SIZE:
             return None
         
-        # Convertir a RGB si tiene transparencia
         if img.mode in ('RGBA', 'LA', 'P'):
             rgb_img = Image.new('RGB', img.size, (255, 255, 255))
             if img.mode == 'P':
@@ -158,21 +151,17 @@ def validar_y_guardar(content, pid):
         elif img.mode != 'RGB':
             img = img.convert('RGB')
         
-        # Rellenar a cuadrado con blanco (sin recortar)
         max_side = max(w, h)
         square_img = Image.new('RGB', (max_side, max_side), (255, 255, 255))
         offset_x = (max_side - w) // 2
         offset_y = (max_side - h) // 2
         square_img.paste(img, (offset_x, offset_y))
         
-        # Redimensionar a 224x224
         final_img = square_img.resize((TARGET_SIZE, TARGET_SIZE), Image.Resampling.LANCZOS)
         
-        # Guardar como JPEG
         out_path = IMG_DIR / f"{pid}.jpg"
         final_img.save(out_path, 'JPEG', quality=JPEG_QUALITY, optimize=True)
         
-        # Calcular MD5 del archivo guardado
         md5_hash = hashlib.md5(out_path.read_bytes()).hexdigest()
         
         return {
@@ -190,12 +179,10 @@ def procesar_fila(row, md5_vistos):
     pid = row['pid']
     out_path = IMG_DIR / f"{pid}.jpg"
     
-    # Si ya existe la imagen, skip (reanudable)
     if out_path.exists():
         try:
             md5_hash = hashlib.md5(out_path.read_bytes()).hexdigest()
             if md5_hash not in md5_vistos:
-                # Leer dimensiones originales (asumimos que se guardó correctamente)
                 img = Image.open(out_path)
                 # Nota: perdimos dimensiones originales, usar 224 como placeholder
                 return {
@@ -211,22 +198,17 @@ def procesar_fila(row, md5_vistos):
         except Exception:
             pass  # Si falla leer, re-descargar
     
-    # Generar variantes de URL
     variants = get_url_variants(row)
     
-    # Intentar cada variante
     last_code = 'unknown'
     for idx, url in enumerate(variants):
         content, code = descargar_imagen(url)
         last_code = code
         
         if content:
-            # Validar y guardar
             info = validar_y_guardar(content, pid)
             if info:
-                # Verificar MD5 duplicado
                 if info['md5'] in md5_vistos:
-                    # Eliminar archivo duplicado
                     out_path.unlink()
                     return {
                         'status': 'duplicado-md5',
@@ -244,11 +226,8 @@ def procesar_fila(row, md5_vistos):
                         'info': info
                     }
             else:
-                # Imagen no cumple requisitos
                 continue
-        # Si falla, intentar siguiente variante
     
-    # Todas las variantes fallaron
     return {
         'status': 'fallo',
         'last_code': last_code,
@@ -259,20 +238,16 @@ def procesar_fila(row, md5_vistos):
 def main():
     print("=== Descarga de Imágenes StockX ===\n")
     
-    # Crear directorio de imágenes
     IMG_DIR.mkdir(exist_ok=True)
     
-    # Cargar CSV
     print(f"Cargando {RAW_CSV}...")
     df = pd.read_csv(RAW_CSV, usecols=lambda c: not c.isdigit(), low_memory=False)
     print(f"Total de filas: {len(df):,}\n")
     
-    # Filtrar: retailPrice > 0
     df['retailPrice'] = pd.to_numeric(df['retailPrice'], errors='coerce')
     df = df[df['retailPrice'] > 0].copy()
     print(f"Filas con retailPrice > 0: {len(df):,}")
     
-    # Eliminar duplicados de título
     df = df.drop_duplicates(subset='title', keep='first')
     print(f"Después de eliminar títulos duplicados: {len(df):,}\n")
     
@@ -283,18 +258,15 @@ def main():
         CUOTAS.update(df["brand"].value_counts().to_dict())
         print(f"Usando el catálogo oficial ({CATALOGO.name}): {len(df):,} zapatillas\n")
 
-    # Convertir market.deadstockSold a numérico para ordenar
     if 'market.deadstockSold' in df.columns:
         df['deadstock_num'] = pd.to_numeric(df['market.deadstockSold'], errors='coerce').fillna(0)
     else:
         df['deadstock_num'] = 0
     
-    # Procesar por marca
     resultados = []
     stats_por_marca = {}
     md5_vistos = set()
     
-    # Cargar MD5s existentes para evitar duplicados
     if OUT_CSV.exists():
         try:
             existing = pd.read_csv(OUT_CSV)
@@ -306,7 +278,6 @@ def main():
     for marca, cuota in CUOTAS.items():
         print(f"\n--- Procesando {marca} (cuota: {cuota}) ---")
         
-        # Filtrar marca y ordenar por ventas
         df_marca = df[df['brand'] == marca].copy()
         df_marca = df_marca.sort_values('deadstock_num', ascending=False)
         
@@ -323,7 +294,6 @@ def main():
             }
             continue
         
-        # Contadores
         validas = 0
         intentos = 0
         errores_http = Counter()
@@ -364,18 +334,15 @@ def main():
             'variantes': dict(variantes_ok)
         }
     
-    # Guardar CSV de resultados
     print(f"\n=== Guardando resultados ===")
     df_out = pd.DataFrame(resultados)
     df_out.to_csv(OUT_CSV, index=False)
-    # Borrar imágenes descargadas que quedaron fuera de la cuota
     elegidas = {f"{pid}.jpg" for pid in df_out['pid']}
     for archivo in IMG_DIR.glob("*.jpg"):
         if archivo.name not in elegidas:
             archivo.unlink()
     print(f"✓ Guardado {OUT_CSV} con {len(df_out)} filas")
     
-    # Guardar log JSON
     log_data = {
         'total_imagenes': len(df_out),
         'total_intentos': sum(s['intentos'] for s in stats_por_marca.values()),
@@ -387,7 +354,6 @@ def main():
         json.dump(log_data, f, indent=2, ensure_ascii=False)
     print(f"✓ Guardado {OUT_LOG}")
     
-    # Resumen final
     print(f"\n=== RESUMEN FINAL ===")
     print(f"\nImágenes por marca:")
     print(f"{'Marca':<15} {'Cuota':>6} {'Válidas':>8} {'Intentos':>9}")
@@ -404,7 +370,6 @@ def main():
     print("-" * 45)
     print(f"{'TOTAL':<15} {sum(CUOTAS.values()):>6} {total_validas:>8} {total_intentos:>9}")
     
-    # Calcular peso en MB
     total_mb = sum(f.stat().st_size for f in IMG_DIR.glob('*.jpg')) / (1024 * 1024)
     print(f"\nPeso total en data/imagenes: {total_mb:.2f} MB")
     

@@ -1,13 +1,8 @@
 """Evaluación de "Zapatillas similares" con etiquetas reales (Tabla 4).
 
-Pregunta: dada una zapatilla, ¿el modelo pone en su top 5 otras versiones del
-MISMO modelo (columna `modelo` de StockX, p. ej. "Nike Air Max 90" en otro
-colorway)? A diferencia de la Tabla 3, aquí la respuesta correcta viene del
-dataset y no de la unión semisintética con Amazon, así que mide de forma justa
-el aporte de la imagen.
-
-Se ordena TODO el catálogo (sin muestreo de negativos) excluyendo la propia
-zapatilla. Relevantes = las demás zapatillas con el mismo `modelo`.
+Dada una zapatilla, ¿el top 5 trae otras versiones del mismo modelo
+(columna `modelo` de StockX)? Aquí la respuesta correcta viene del dataset,
+no de la unión con Amazon. Se ordena todo el catálogo sin la zapatilla consultada.
 """
 import json
 import sys
@@ -40,13 +35,13 @@ def main():
     popularidad = productos["ventas_stockx"].to_numpy(dtype=float)
 
     consultas = [i for i in range(len(productos)) if modelo[i] and (modelo == modelo[i]).sum() >= 2]
-    # Validación y prueba separadas POR MODELO (un mismo modelo no cae en las dos).
+    # Validación y prueba se separan por modelo, para que un modelo no caiga en las dos.
     modelos = sorted({modelo[i] for i in consultas})
     en_val = set(rng.permutation(modelos)[: len(modelos) // 2])
     val = [i for i in consultas if modelo[i] in en_val]
     test = [i for i in consultas if modelo[i] not in en_val]
 
-    # Componentes de cada consulta (se calculan una vez).
+    # Puntajes de cada consulta, calculados una sola vez.
     comp = {i: hibrido.componentes(a, [i + 1]) for i in consultas}
     azar = {i: rng.random(len(productos)) for i in consultas}
 
@@ -56,7 +51,7 @@ def main():
             relevantes = modelo == modelo[i]
             relevantes[i] = False
             scores = puntajes(i).copy()
-            scores[i] = -np.inf                       # nunca recomendarse a sí misma
+            scores[i] = -np.inf                       # no se recomienda a sí misma
             valores.append(metricas(scores, relevantes))
         return np.mean(valores, axis=0)
 

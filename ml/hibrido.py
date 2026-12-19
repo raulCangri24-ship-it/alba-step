@@ -1,21 +1,16 @@
 """Modelo híbrido de Alba Step (Ecuación 13 del informe).
 
-score(u, i) = w_vis * vis + w_atr * atr + w_colab * colab + w_sent * sent
+score = w_vis * vis + w_atr * atr + w_colab * colab + w_sent * sent
 
-Este archivo lo usan la evaluación (ml/) y la tienda (api/): así lo que se mide
-en la Tabla 3 es exactamente lo que se ve en la web.
+Lo usan la evaluación (ml/) y la tienda (api/): lo que se mide en la Tabla 3
+es lo que se ve en la web. Todos los puntajes están entre 0 y 1:
+- vis y atr: coseno entre vectores (imagen ResNet50 y atributos).
+- colab: puntaje de ALS escalado a [0, 1]. SVD se usa solo para predecir
+  calificaciones (RMSE y MAE).
+- sent: promedio de la probabilidad de reseña positiva del producto.
 
-Todo se normaliza a [0, 1]:
-- vis y atr: coseno entre vectores no negativos (ResNet50 después de ReLU y
-  atributos one-hot/TF-IDF/precio), ya están en [0, 1].
-- colab: puntaje de ALS (filtrado colaborativo implícito) escalado a [0, 1]
-  entre todos los productos. Se usa ALS y no SVD para ordenar porque la matriz
-  usuario-producto es muy dispersa (regla del informe). SVD se mantiene para
-  predecir calificaciones (RMSE y MAE), ver prediccion_svd().
-- sent: promedio de P(positivo) de las reseñas del producto.
-
-Si un componente no existe (usuario sin historial en SVD, producto sin reseñas),
-su peso se reparte entre los demás. Eso es lo que mitiga el arranque en frío.
+Si falta un componente (usuario nuevo, producto sin reseñas), su peso se
+reparte entre los demás. Así se resuelve el arranque en frío.
 """
 import json
 from pathlib import Path

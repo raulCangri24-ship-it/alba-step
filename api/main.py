@@ -36,8 +36,7 @@ def imagen(archivo: str):
                                 headers={"Cache-Control": "public, max-age=86400"})
     raise HTTPException(404, "Imagen no encontrada.")
 
-# Los artefactos del ML se cargan una vez. Si todavía no existen, la tienda
-# funciona igual y recomienda lo más vendido.
+# Los modelos se cargan una vez. Si no existen, la tienda recomienda lo más vendido.
 try:
     MODELO = hibrido.Artefactos()
 except FileNotFoundError:

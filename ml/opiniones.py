@@ -67,7 +67,6 @@ def entrenar(permitidas):
     folds = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEMILLA)
     busqueda = GridSearchCV(modelo, {"clasificador__C": [0.5, 1, 2, 4]},
                             cv=folds, scoring="f1", n_jobs=1, error_score="raise")
-    # El vocabulario también se aprende dentro de cada fold para evitar filtraciones.
     print(f"Entrenando con {len(y_train)} reseñas; prueba: {len(y_test)}.", flush=True)
     with threadpool_limits(limits=1):
         busqueda.fit(x_train, y_train)
@@ -98,7 +97,7 @@ def entrenar(permitidas):
 def promediar_sentimiento(modelo, permitidas):
     clase_positiva = list(modelo.classes_).index(1)
     probabilidades = np.empty(len(permitidas), dtype=np.float64)
-    # Los lotes evitan mantener todos los bigramas del catálogo en memoria.
+    # Por lotes, para no llenar la memoria.
     for inicio in range(0, len(permitidas), 4096):
         probabilidades[inicio:inicio + 4096] = modelo.predict_proba(
             permitidas["texto"].iloc[inicio:inicio + 4096]
